@@ -25,6 +25,24 @@ class Article extends Model
 
 The cast handles `null` and `string` values from the database, and stores as `Y-m-d`.
 
+### Eloquent period cast
+
+A `CalendarPeriod` is stored in two date columns, named as cast arguments:
+
+```php
+use Maarheeze\CalendarDate\Laravel\Model\Casts\CalendarPeriodCast;
+
+class Contract extends Model
+{
+    protected $casts = [
+        'period' => CalendarPeriodCast::class . ':period_starts_on,period_ends_on',
+    ];
+}
+```
+
+Both columns `null` reads as `null`; both filled reads as a `CalendarPeriod`. Only one filled is refused. Writing `null`
+clears both columns; writing a `CalendarPeriod` stores both dates as `Y-m-d`.
+
 ### Blade
 
 Since `CalendarDate` implements `__toString()`, it renders directly in Blade:

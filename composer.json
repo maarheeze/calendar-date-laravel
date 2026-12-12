@@ -23,7 +23,7 @@
         "php": "^8.4",
         "illuminate/contracts": "^13.0",
         "illuminate/database": "^13.0",
-        "maarheeze/calendar-date": "^2.0"
+        "maarheeze/calendar-date": "^2.1"
     },
     "require-dev": {
         "maarheeze/phpcs": "^2.0",
